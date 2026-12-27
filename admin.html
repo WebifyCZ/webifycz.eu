@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Přihlášení</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="top">
+    <a class="brand" href="/" aria-label="WebifyCz">
+      <img class="on-light" src="mark-on-light.png" alt="" width="39" height="26">
+      <img class="on-dark" src="mark-on-dark.png" alt="" width="39" height="26">
+      <span>webify<b>cz</b></span>
+    </a>
+    <button class="btn btn-ghost" type="button" id="logout" hidden>Odhlásit</button>
+  </header>
+
+  <main class="adm-wrap">
+    <section id="login" hidden>
+      <h1>Přihlášení</h1>
+      <form id="login-form" novalidate>
+        <div class="field wide">
+          <label for="l-email">E-mail</label>
+          <input id="l-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field wide">
+          <label for="l-pass">Heslo</label>
+          <input id="l-pass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit">Přihlásit se</button>
+        <p class="error" id="login-err" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="panel" hidden></section>
+  </main>
+  <script src="admin.js" defer></script>
+</body>
+</html>

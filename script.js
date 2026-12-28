@@ -270,6 +270,8 @@ async function loadReviews() {
       $("blockquote", li).textContent = r.body;
       $("cite", li).textContent = r.author_name;
       list.append(li);
+      initials();
+      syncArrows();
     });
   } catch (err) {
   }
@@ -327,3 +329,25 @@ tabButtons.forEach((b) => b.addEventListener("click", () => {
   tabButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   $$("#gallery > li[data-cat]").forEach((li) => { li.hidden = f !== "all" && !li.dataset.cat.split(" ").includes(f); });
 }));
+
+/* Posuvník recenzí */
+function initials() {
+  $$("#reviews cite").forEach((c) => { c.dataset.initial = c.textContent.trim().charAt(0).toUpperCase(); });
+}
+function syncArrows() {
+  const list = $("#reviews");
+  const max = list.scrollWidth - list.clientWidth;
+  const [prev, next] = $$(".rev-nav button");
+  $(".rev-nav").hidden = max <= 2;
+  prev.disabled = list.scrollLeft <= 2;
+  next.disabled = list.scrollLeft >= max - 2;
+}
+$$(".rev-nav button").forEach((b) => b.addEventListener("click", () => {
+  const list = $("#reviews");
+  const step = list.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap);
+  list.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduceMotion.matches ? "auto" : "smooth" });
+}));
+$("#reviews").addEventListener("scroll", syncArrows, { passive: true });
+addEventListener("resize", syncArrows);
+initials();
+syncArrows();

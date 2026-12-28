@@ -447,3 +447,6 @@ dialog h3{margin:0 0 .75rem}
   .tick circle,.tick path{stroke-dashoffset:0}
   .sent{transition:none}
 }
+
+.reviews cite span{display:block;font-size:.8125rem}
+@media (min-width:961px){.reviews-wide .reviews{grid-template-columns:repeat(3,1fr);margin-top:0}}

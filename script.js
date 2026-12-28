@@ -16,7 +16,6 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  syncWidgetTheme();
   themeBtn.setAttribute("aria-label", t(theme === "dark" ? "js.themeLight" : "js.themeDark"));
 }
 function initTheme() {

@@ -29,12 +29,13 @@ Poskytnutí údajů je dobrovolné. Bez e-mailové adresy vám ale nemohu na pop
 - **Web3Forms**: služba, která z formuláře odešle upozornění e-mailem.
 - **GitHub, Inc.**: hosting webu (GitHub Pages).
 - **Poskytovatel e-mailu** domény webifycz.eu: doručení a uložení e-mailové komunikace.
+- Pouze s vaším souhlasem s externím obsahem: **Elfsight** (zobrazení recenzí z Googlu). Tato služba při načtení získá vaši IP adresu.
 
 Někteří poskytovatelé mohou údaje zpracovávat mimo EU/EHP, zejména v USA. Předání se pak opírá o záruky podle kapitoly V GDPR, typicky o rozhodnutí o odpovídající ochraně nebo o standardní smluvní doložky.
 
 ## 4. Vaše práva
 
-Máte právo na přístup k údajům, na opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku proti zpracování na základě oprávněného zájmu. Souhlas můžete kdykoli odvolat, aniž by to ovlivnilo zákonnost zpracování před odvoláním. Žádosti pošlete e-mailem.
+Máte právo na přístup k údajům, na opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku proti zpracování na základě oprávněného zájmu. Souhlas můžete kdykoli odvolat, aniž by to ovlivnilo zákonnost zpracování před odvoláním. Odvolání souhlasu s externím obsahem uděláte tlačítkem „Nastavení cookies“ v patičce webu, ostatní žádosti pošlete e-mailem.
 
 Pokud se domníváte, že s údaji nakládám v rozporu s právem, můžete podat stížnost u Úřadu pro ochranu osobních údajů (Pplk. Sochora 27, 170 00 Praha 7, <a href="https://www.uoou.gov.cz" rel="noopener">www.uoou.gov.cz</a>).
 

@@ -2,6 +2,12 @@
 
 const SUPABASE_URL = "https://ajsqnufpavmggtobypcd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
+const POLICY_VERSION = "v3";
+const CONSENT_KEY = "webify_consent";
+const CONSENT_DAYS = 180;
+const WIDGET_SRC = "https://elfsightcdn.com/platform.js"; // Elfsight Google Reviews
+// Barvy podle režimu řeší Custom CSS v editoru Elfsight, druhý widget není potřeba.
+const WIDGET_SRC_DARK = ""; // sem vložte odkaz na druhý, tmavý widget
 
 function db(path, options = {}) {
   return fetch(SUPABASE_URL + "/rest/v1/" + path, {
@@ -10,12 +16,30 @@ function db(path, options = {}) {
   });
 }
 
+function newId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+let externalAllowed = false;
+let widgetLoaded = false;
+const banner = $("#cookie-banner");
+const consentDialog = $("#cookie-dialog");
+
 
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
+  syncWidgetTheme();
   themeBtn.setAttribute("aria-label", t(theme === "dark" ? "js.themeLight" : "js.themeDark"));
 }
 function initTheme() {
@@ -251,6 +275,105 @@ function burst() {
   })(last);
 }
 
+const reviewsWidget = $("[data-reviews-widget]");
+if (reviewsWidget) {
+  const watcher = new MutationObserver(() => {
+    if (/failed to load/i.test(reviewsWidget.textContent)) {
+      watcher.disconnect();
+      reviewsWidget.innerHTML = "";
+      const note = document.createElement("p");
+      note.className = "empty-note";
+      note.textContent = t("js.widgetFail");
+      reviewsWidget.append(note);
+    }
+  });
+  watcher.observe(reviewsWidget, { childList: true, subtree: true, characterData: true });
+}
+
+
+function readConsent() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (!c || c.v !== POLICY_VERSION || Date.now() - c.ts > CONSENT_DAYS * 864e5) return null;
+    return c;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeConsent(external, action) {
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch (e) {}
+  const record = { v: POLICY_VERSION, ts: Date.now(), external, vid: (old && old.vid) || newId() };
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify(record)); } catch (e) {}
+  db("consent_logs", {
+    method: "POST",
+    keepalive: true,
+    body: JSON.stringify({ visitor_id: record.vid, policy_version: POLICY_VERSION, external_content: external, action }),
+  }).catch(() => {});
+  return record;
+}
+
+function widgetSrc() {
+  return WIDGET_SRC_DARK && document.documentElement.dataset.theme === "dark" ? WIDGET_SRC_DARK : WIDGET_SRC;
+}
+
+function syncWidgetTheme() {
+  const box = $("[data-reviews-widget]");
+  if (!box) return;
+  box.dataset.widgetTheme = WIDGET_SRC_DARK && document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  if (!widgetLoaded || box.dataset.src === widgetSrc()) return;
+  box.innerHTML = "";   // přepnutí na widget ve stylu aktuálního režimu
+  widgetLoaded = false;
+  loadWidget();
+}
+
+function loadWidget() {
+  if (widgetLoaded) return;
+  widgetLoaded = true;
+  $("[data-reviews-widget]").dataset.src = widgetSrc();
+  const s = document.createElement("script");
+  s.src = widgetSrc();
+  s.defer = true;
+  s.async = true;
+  document.body.append(s); // Elfsight vykreslí widget do prvku .elfsight-app-…
+}
+
+function applyConsent(record) {
+  externalAllowed = Boolean(record && record.external);
+  $("#reviews-gate").hidden = externalAllowed;
+  const widget = $("[data-reviews-widget]");
+  widget.hidden = !externalAllowed;
+  if (externalAllowed) loadWidget();
+}
+
+function choose(external, action) {
+  const was = externalAllowed;
+  const record = writeConsent(external, action);
+  banner.hidden = true;
+  if (consentDialog.open) consentDialog.close();
+  applyConsent(record);
+  if (was && !external) location.reload();
+}
+
+function openConsentDialog() {
+  $("#cd-external").checked = externalAllowed;
+  consentDialog.showModal();
+}
+
+$("#cookie-accept").addEventListener("click", () => choose(true, "accept_all"));
+$("#cookie-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cookie-settings").addEventListener("click", openConsentDialog);
+$("#cd-accept").addEventListener("click", () => choose(true, "accept_all"));
+$("#cd-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cd-save").addEventListener("click", () => {
+  const external = $("#cd-external").checked;
+  choose(external, external ? "custom" : "withdraw");
+});
+$(".cd-close", consentDialog).addEventListener("click", () => consentDialog.close());
+$$("[data-open-consent]").forEach((b) => b.addEventListener("click", openConsentDialog));
+$$("[data-consent-grant]").forEach((b) => b.addEventListener("click", () => choose(true, "custom")));
+
 async function loadReviews() {
   const list = $("#reviews");
   try {
@@ -269,10 +392,9 @@ async function loadReviews() {
       $("blockquote", li).textContent = r.body;
       $("cite", li).textContent = r.author_name;
       list.append(li);
-      initials();
-      syncArrows();
     });
   } catch (err) {
+    list.innerHTML = "";
   }
 }
 
@@ -319,7 +441,11 @@ document.addEventListener("langchange", () => {
 
 $("#year").textContent = new Date().getFullYear();
 initTheme();
+const savedConsent = readConsent();
+applyConsent(savedConsent);
+banner.hidden = Boolean(savedConsent);
 loadReviews();
+if (location.hash === "#nastaveni-cookies") openConsentDialog();
 
 // Filtr realizací
 const tabButtons = $$(".tab");
@@ -328,25 +454,3 @@ tabButtons.forEach((b) => b.addEventListener("click", () => {
   tabButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   $$("#gallery > li[data-cat]").forEach((li) => { li.hidden = f !== "all" && !li.dataset.cat.split(" ").includes(f); });
 }));
-
-/* Posuvník recenzí */
-function initials() {
-  $$("#reviews cite").forEach((c) => { c.dataset.initial = c.textContent.trim().charAt(0).toUpperCase(); });
-}
-function syncArrows() {
-  const list = $("#reviews");
-  const max = list.scrollWidth - list.clientWidth;
-  const [prev, next] = $$(".rev-nav button");
-  $(".rev-nav").hidden = max <= 2;
-  prev.disabled = list.scrollLeft <= 2;
-  next.disabled = list.scrollLeft >= max - 2;
-}
-$$(".rev-nav button").forEach((b) => b.addEventListener("click", () => {
-  const list = $("#reviews");
-  const step = list.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap);
-  list.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduceMotion.matches ? "auto" : "smooth" });
-}));
-$("#reviews").addEventListener("scroll", syncArrows, { passive: true });
-addEventListener("resize", syncArrows);
-initials();
-syncArrows();

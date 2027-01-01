@@ -369,11 +369,38 @@
   </script>
 <link as="font" crossorigin="" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/figtree-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/style.css?v=10" rel="stylesheet"/>
-<script src="/i18n.js?v=10"></script>
+<link href="/style.css?v=11" rel="stylesheet"/>
+<script src="/i18n.js?v=11"></script>
 </head>
 <body>
 <a class="skip" data-i18n="skip" href="#obsah">Skip to content</a>
+<div aria-label="Cookie consent" class="cookie-banner" data-i18n-attr="aria-label:a.cookieRegion" hidden="" id="cookie-banner" role="region">
+<p><b data-i18n="cookie.title">Cookies and external content</b></p>
+<p data-i18n="cookie.text">This website only stores what is strictly necessary (your consent choice and dark mode). With your consent it also loads Google reviews (via Elfsight). Project previews are hosted on this site and need no consent. No analytics, no ads. <a href="/cookies.html">More about cookies</a></p>
+<div class="cookie-actions">
+<button class="btn btn-ghost" data-i18n="btn.rejectAll" id="cookie-reject" type="button">Reject all</button>
+<button class="btn btn-ghost" data-i18n="btn.settings" id="cookie-settings" type="button">Settings</button>
+<button class="btn btn-ghost" data-i18n="btn.acceptAll" id="cookie-accept" type="button">Accept all</button>
+</div>
+</div>
+<dialog aria-labelledby="cd-title" id="cookie-dialog">
+<button aria-label="Close" class="close cd-close" data-i18n-attr="aria-label:a.close" type="button">×</button>
+<h3 data-i18n="cd.title" id="cd-title">Cookie settings</h3>
+<div class="cd-row">
+<label><input checked="" disabled="" type="checkbox"/><span data-i18n="cd.necessary"><b>Necessary</b> (always on)</span></label>
+<p data-i18n="cd.necessaryText">Stores your consent choice and your chosen light or dark mode directly in your browser.</p>
+</div>
+<div class="cd-row">
+<label><input id="cd-external" type="checkbox"/><span data-i18n="cd.external"><b>External content</b></span></label>
+<p data-i18n="cd.externalText">Google reviews via Elfsight. When loaded, this service receives your IP address and may store its own data.</p>
+</div>
+<div class="cookie-actions">
+<button class="btn btn-ghost" data-i18n="btn.rejectAll" id="cd-reject" type="button">Reject all</button>
+<button class="btn btn-ghost" data-i18n="cd.save" id="cd-save" type="button">Save selection</button>
+<button class="btn btn-ghost" data-i18n="btn.acceptAll" id="cd-accept" type="button">Accept all</button>
+</div>
+<p class="note" data-i18n="cd.links"><a href="/cookies.html">Cookie policy</a> · <a href="/ochrana-osobnich-udaju.html">Privacy policy</a></p>
+</dialog>
 <header class="top">
 <a aria-label="WebifyCz, home" class="brand" data-i18n-attr="aria-label:a.brandHome" href="#uvod">
 <img alt="" class="on-light" height="26" src="/mark-on-light.png" width="39"/>
@@ -597,6 +624,7 @@
 <p data-i18n="rev.lead">Happy customer? We would appreciate hearing about your experience. It helps other businesses choose.</p>
 </div>
 <p class="actions tight"><a class="btn btn-ghost" data-i18n="rev.google" href="https://g.page/r/CSyCGl0vbH-dEAE/review" rel="noopener" target="_blank">Write a review on Google ↗</a></p>
+<ul class="reviews" id="reviews"></ul>
 <details class="review-form">
 <summary data-i18n="rev.summary">Write a review directly on this site</summary>
 <form id="review-form" novalidate="">
@@ -626,14 +654,11 @@
 </div>
 </div>
 <div class="wrap reviews-wide">
-<ul tabindex="0" class="reviews" id="reviews">
-<li><span aria-label="5 out of 5 stars" class="stars" data-rating="5" role="img">★★★★★</span><blockquote lang="cs">Doporučuji...Nechal jsem si take delat webové stránky a jsou parádní,přehledné,vypadají skvěle...takže za mě jasná volba....</blockquote><cite>Zdeněk Štěpánek<span data-i18n="rev.src">Google review</span></cite></li>
-<li><span aria-label="5 out of 5 stars" class="stars" data-rating="5" role="img">★★★★★</span><blockquote lang="cs">Skvělá spolupráce od začátku až do konce. Web je moderní, rychlý a přesně podle mých představ. Oceňuji hlavně profesionální přístup, rychlou komunikaci a dodržení domluveného termínu. Určitě doporučuji!</blockquote><cite>twiizz<span data-i18n="rev.src">Google review</span></cite></li>
-<li><span aria-label="5 out of 5 stars" class="stars" data-rating="5" role="img">★★★★★</span><blockquote lang="cs">super pristup</blockquote><cite>Jakub Vogl<span data-i18n="rev.src">Google review</span></cite></li>
-<li><span aria-label="5 out of 5 stars" class="stars" data-rating="5" role="img">★★★★★</span><blockquote lang="cs">Skvělá komunikace, web jsem měla rychle dostupný a pán z WebifyCz dokázal perfektně zrealizovat můj nápad.</blockquote><cite>Karolina Rusínová<span data-i18n="rev.src">Google review</span></cite></li>
-<li><span aria-label="5 out of 5 stars" class="stars" data-rating="5" role="img">★★★★★</span><cite>Alena Rozsypalova<span data-i18n="rev.src">Google review</span></cite></li>
-</ul>
-<div class="rev-nav"><button aria-controls="reviews" aria-label="Previous review" data-i18n-attr="aria-label:a.revPrev" data-dir="-1" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-controls="reviews" aria-label="Next review" data-i18n-attr="aria-label:a.revNext" data-dir="1" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="gate" id="reviews-gate">
+<p data-i18n="rev.gate">Google reviews are displayed by the external service Elfsight. After you click, the content loads from its servers and your IP address may be transferred to them.</p>
+<button class="btn btn-ghost" data-consent-grant="" data-i18n="rev.show" type="button">Show Google reviews</button>
+</div>
+<div data-reviews-widget="" hidden="" id="reviews-widget"><div class="elfsight-app-887d4d6a-1d7c-4c8a-84b6-0f95256489c6" data-elfsight-app-lazy></div></div>
 </div>
 </section>
 <section class="section alt" id="faq">
@@ -751,9 +776,10 @@
 <a data-i18n="foot.top" href="#uvod">Back to top</a>
 <a data-i18n="foot.privacy" href="/ochrana-osobnich-udaju.html">Privacy policy</a>
 <a href="/cookies.html">Cookies</a>
+<button class="linklike" data-i18n="cd.title" data-open-consent="" type="button">Cookie settings</button>
 </p>
 </div>
 </footer>
-<script defer="" src="/script.js?v=10"></script>
+<script defer="" src="/script.js?v=11"></script>
 </body>
 </html>

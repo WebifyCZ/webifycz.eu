@@ -448,24 +448,5 @@ dialog h3{margin:0 0 .75rem}
   .sent{transition:none}
 }
 
-.reviews cite span{display:block;font-size:.8125rem}
-@media (min-width:961px){.reviews-wide .reviews{grid-template-columns:repeat(3,1fr);margin-top:0}}
-
-/* Posuvník recenzí */
-.reviews-wide .reviews{--per:3;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - (var(--per) - 1)*1.25rem)/var(--per));gap:1.25rem;margin:0;padding:.5rem 0 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.reviews-wide .reviews::-webkit-scrollbar{display:none}
-.reviews-wide .reviews li{position:relative;scroll-snap-align:start;min-height:19rem;gap:1.25rem;padding:2rem 1.75rem 1.75rem;border-radius:1.25rem;border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(150deg,#4DB9FF 0%,var(--line) 38%,var(--line) 100%) border-box;transition:transform .25s}
-.reviews-wide .reviews li:hover{transform:translateY(-4px)}
-.reviews-wide .reviews li::after{content:"\201D";position:absolute;top:.5rem;right:1.5rem;font:700 6rem/1 Georgia,serif;color:#4DB9FF;opacity:.22;pointer-events:none}
-.reviews-wide .stars{color:#FFC233;font-size:1.25rem;letter-spacing:.12em}
-.reviews-wide cite{display:grid;grid-template-columns:auto 1fr;column-gap:.875rem;align-items:center;padding-top:1.25rem;border-top:1px solid var(--line);font-weight:600;color:var(--head)}
-.reviews-wide cite::before{content:attr(data-initial);grid-row:span 2;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:linear-gradient(135deg,#4DB9FF,#2A4FD0);color:#fff;font-weight:700}
-.reviews-wide cite span{font-weight:400;color:var(--soft)}
-.rev-nav{display:flex;justify-content:center;gap:.75rem;margin-top:1rem}
-.rev-nav[hidden]{display:none}
-.rev-nav button{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--head);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
-.rev-nav button:hover:not(:disabled){background:#4DB9FF;border-color:#4DB9FF;color:#101B2D}
-.rev-nav button:disabled{opacity:.35;cursor:default}
-@media (max-width:960px){.reviews-wide .reviews{--per:2}}
-@media (max-width:640px){.reviews-wide .reviews{--per:1}}
-@media (prefers-reduced-motion:reduce){.reviews-wide .reviews li{transition:none}.reviews-wide .reviews li:hover{transform:none}}
+/* Elfsight: bez vlastního panelu, karty barví Custom CSS */
+[data-reviews-widget][data-widget-theme]{padding:0;background:none;border:0}

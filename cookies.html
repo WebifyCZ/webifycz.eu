@@ -21,28 +21,41 @@
   <main class="legal">
     <a class="back" href="./">← Zpět na web</a>
     <h1>Zásady cookies</h1>
-    <p class="legal-meta">Verze v2 · platné od 28. 12. 2026</p>
-    <p>Web nepoužívá analytické ani reklamní cookies a nesleduje vás napříč weby. Ukládá jen to, co potřebuje, a nenačítá obsah, který by vyžadoval souhlas.</p>
+    <p class="legal-meta">Verze v3 · platné od 1. 1. 2027</p>
+    <p>Web nepoužívá analytické ani reklamní cookies a nesleduje vás napříč weby. Ukládá jen to, co potřebuje, a s vaším souhlasem načte externí obsah.</p>
 
     <h2>Co ukládám ve vašem prohlížeči</h2>
     <table>
       <thead><tr><th>Název</th><th>Typ</th><th>Účel</th><th>Doba</th></tr></thead>
       <tbody>
-                <tr><td><code>theme</code></td><td>funkční (místní úložiště)</td><td>Pamatuje si světlý nebo tmavý režim. Ukládá se až poté, co přepínač sami použijete.</td><td>Do smazání v prohlížeči.</td></tr>
+        <tr><td><code>webify_consent</code></td><td>nezbytné (místní úložiště)</td><td>Pamatuje si vaši volbu v cookie liště a náhodný identifikátor návštěvníka pro záznam o souhlasu.</td><td>180 dní, poté se zeptám znovu.</td></tr>
+        <tr><td><code>theme</code></td><td>funkční (místní úložiště)</td><td>Pamatuje si světlý nebo tmavý režim. Ukládá se až poté, co přepínač sami použijete.</td><td>Do smazání v prohlížeči.</td></tr>
       </tbody>
     </table>
     <p>Tyto položky jsou potřebné pro fungování služeb, které si na webu sami vyžádáte, proto k nim souhlas nepotřebuji.</p>
 
-    <h2>Recenze</h2>
-<p>Recenze z Googlu jsou uložené přímo na tomto webu, z cizích serverů se nenačítají.</p>
-<p>Úložiště můžete kdykoli smazat v nastavení prohlížeče.</p>
+    <h2>Externí obsah (jen s vaším souhlasem)</h2>
+    <table>
+      <thead><tr><th>Služba</th><th>K čemu slouží</th><th>Co se děje</th></tr></thead>
+      <tbody>
+        <tr><td>Elfsight</td><td>Zobrazení recenzí z Googlu v sekci Důvěra a reference.</td><td>Načte se skript a obsah z jejích serverů. Služba získá vaši IP adresu a může ukládat vlastní data. Podrobnosti viz zásady služby Elfsight.</td></tr>
+      </tbody>
+    </table>
+    <p>Bez vašeho souhlasu se nic z toho nenačte. Místo recenzí z Googlu uvidíte tlačítko. Náhledy realizací jsou uloženy přímo na tomto webu a souhlas nepotřebují.</p>
 
-<h2>Další informace</h2>
+    <h2>Jak souhlas změnit</h2>
+    <p>Kliknutím na „Nastavení cookies“ v patičce webu můžete volbu kdykoli změnit nebo odvolat. Odvolat se dá stejně snadno jako udělit. Úložiště můžete také smazat v nastavení prohlížeče.</p>
+    <p><button class="btn btn-ghost" type="button" id="open-consent">Otevřít nastavení</button></p>
+
+    <h2>Další informace</h2>
     <p>Jak zpracovávám osobní údaje, najdete v <a href="ochrana-osobnich-udaju.html">Zásadách ochrany osobních údajů</a>.</p>
   </main>
   <footer class="foot">
     <p>© 2026 David Mráz | WebifyCz · IČO 29893810</p>
     <p class="foot-links"><a href="ochrana-osobnich-udaju.html">Ochrana údajů</a> <a href="cookies.html">Cookies</a> <a href="./">Úvod</a></p>
   </footer>
-  </body>
+  <script>
+    document.getElementById("open-consent").addEventListener("click", function () { location.href = "index.html#nastaveni-cookies"; });
+  </script>
+</body>
 </html>
